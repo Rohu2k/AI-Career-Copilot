@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="welcome-header">
+        <h2>Welcome, <span>{{ user }}</span> 👋</h2>
+        <p class="sub-text">Analyze your resume against your dream job role and get an AI-powered roadmap.</p>
+    </div>
+
+    <div class="card form-card">
+        <h3>🚀 Analyze New Resume</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Target Role / Dream Job</label>
+                <input type="text" name="role" placeholder="e.g. Senior Backend Engineer, AI Researcher, Full Stack Developer" required>
+            </div>
+
+            <div class="form-group">
+                <label>Paste Resume Text (or upload below)</label>
+                <textarea name="resume" placeholder="Paste full resume text here..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Or Upload Resume File (.pdf, .docx)</label>
+                <input type="file" name="file" accept=".pdf,.docx">
+            </div>
+
+            <button type="submit" class="btn-primary">Generate Analysis & Roadmap</button>
+        </form>
+    </div>
+
+{% if result %}
+<div class="card result-card">
+    {% if result.error %}
+        <div class="alert alert-error">
+            <strong>Error:</strong> {{ result.error }}
+        </div>
+    {% endif %}
+
+    <div class="result-section">
+        <h3>✅ Matching Skills Found</h3>
+        {% if result.get("skills") %}
+            <div class="tag-container">
+                {% for s in result.get("skills", []) %}
+                    <span class="badge badge-success">{{ s }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-notice">No specific matching skills extracted.</p>
+        {% endif %}
+    </div>
+
+    <div class="result-section">
+        <h3>⚠️ Missing Skills & Gaps</h3>
+        {% if result.get("missing_skills") %}
+            <div class="tag-container">
+                {% for s in result.get("missing_skills", []) %}
+                    <span class="badge badge-warning">{{ s }}</span>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-notice">No major skill gaps identified!</p>
+        {% endif %}
+    </div>
+
+    <div class="result-section">
+        <h3>🗺️ Recommended Roadmap</h3>
+        {% if result.get("roadmap") %}
+            <ol class="roadmap-list">
+                {% for step in result.get("roadmap", []) %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p class="empty-notice">No roadmap available.</p>
+        {% endif %}
+    </div>
+
+    <div class="result-section">
+        <h3>💡 Top Interview Questions to Prepare</h3>
+        {% if result.get("interview_questions") %}
+            <ul class="question-list">
+                {% for q in result.get("interview_questions", []) %}
+                    <li>{{ q }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-notice">No interview questions generated.</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

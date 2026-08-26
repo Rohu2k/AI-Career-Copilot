@@ -1,0 +1,44 @@
+virtual enviroment  ( venv)
+  all project works as same packages
+
+  venv
+install krni hogye
+pip install flask sqlalchemy pymysql openai
+PyPDF3 python_docx
+
+aski bad
+ye terminal run krna he
+python3 -m venv venv
+
+step 1 setup krna
+step 2 database conection setup kri ge(also check history)
+
+ * create engine   use for connection btw Databse and Pyhton
+* sqlalchemy.orm   Dont write raw sql code( create table )
+* Declarative-base table property ko inheritance kri ga
+* sessionmaker    read and modify my sql and code
+
+TIDB Important Data
+
+Password : pI2mKHjoGzkeQSzi
+mysql client: mysql+mysqldb://3fAeMaFBdLkxceN.root:pI2mKHjoGzkeQSzi@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test?ssl_mode=VERIFY_IDENTITY&ssl_ca=<CA_PATH>
+
+
+rohitmegh14 aska password
+Generated! Password:
+4xR64zLOatZ3gBs1
+my sqlclient   =mysql+mysqldb://4LDorrThFeR2Q6Y.root:4xR64zLOatZ3gBs1@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test?ssl_mode=VERIFY_IDENTITY&ssl_ca=<CA_PATH>
+
+
+
+** TEMPLATES folder ke ander hmm front hand ka kam kri ge
+
+
+
+
+
+
+
+
+
+

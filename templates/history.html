@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-header">
+    <h2>📜 Your Analysis History</h2>
+    <p class="sub-text">Review your previously generated resume reports and roadmaps.</p>
+</div>
+
+{% if reports %}
+    {% for r in reports %}
+    <div class="card history-card">
+        <div class="history-preview">
+            <h4>📄 Resume Excerpt:</h4>
+            <p class="resume-snippet">{{ r.resume[:250] }}{% if r.resume|length > 250 %}...{% endif %}</p>
+        </div>
+
+        <hr class="divider">
+
+        {% if r.result %}
+            <div class="result-section">
+                <h4>✅ Skills Found:</h4>
+                <div class="tag-container">
+                    {% for s in r.result.get("skills", []) %}
+                        <span class="badge badge-success">{{ s }}</span>
+                    {% else %}
+                        <span class="empty-notice">None listed</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h4>⚠️ Missing Skills:</h4>
+                <div class="tag-container">
+                    {% for s in r.result.get("missing_skills", []) %}
+                        <span class="badge badge-warning">{{ s }}</span>
+                    {% else %}
+                        <span class="empty-notice">None</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h4>🗺️ Roadmap:</h4>
+                <ol class="roadmap-list">
+                    {% for step in r.result.get("roadmap", []) %}
+                        <li>{{ step }}</li>
+                    {% else %}
+                        <li class="empty-notice">No roadmap</li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            <div class="result-section">
+                <h4>💡 Interview Questions:</h4>
+                <ul class="question-list">
+                    {% for q in r.result.get("interview_questions", []) %}
+                        <li>{{ q }}</li>
+                    {% else %}
+                        <li class="empty-notice">No questions</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card empty-card">
+        <h3>No history found</h3>
+        <p class="sub-text">You haven't analyzed any resumes yet.</p>
+        <a href="/dashboard" class="btn-primary-link">Analyze Your First Resume</a>
+    </div>
+{% endif %}
+{% endblock %}
